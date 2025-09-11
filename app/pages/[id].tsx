@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { SafeAreaView, Text, StyleSheet } from "react-native";
 import { useProdutDatabase } from "../database/useProductDatabase";
 
 export default function DetailsProduct() {
@@ -27,13 +27,13 @@ export default function DetailsProduct() {
   }, [params.id]);
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text>ID: {params.id}</Text>
       <Text>
         Produto:
         {data.quantidade} - {data.nome}
       </Text>
-    </View>
+    </SafeAreaView>
   );
 }
 

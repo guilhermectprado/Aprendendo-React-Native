@@ -3,10 +3,9 @@ import {
   Alert,
   Button,
   FlatList,
-  Pressable,
   StyleSheet,
   Text,
-  View,
+  SafeAreaView,
 } from "react-native";
 import { useEffect, useState } from "react";
 import Input from "./components/Input";
@@ -112,7 +111,7 @@ export default function App() {
   }, [buscarPor]);
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={{ textAlign: "center" }}>Inicio</Text>
       <Input placeholder="Nome" onChangeText={setNome} value={nome} />
       <Input
@@ -127,7 +126,6 @@ export default function App() {
         onChangeText={setBuscarPor}
         value={buscarPor}
       />
-
       <FlatList
         data={produtos}
         keyExtractor={(item) => String(item.id)}
@@ -141,7 +139,7 @@ export default function App() {
         )}
         contentContainerStyle={{ gap: 12 }}
       />
-    </View>
+    </SafeAreaView>
   );
 }
 
